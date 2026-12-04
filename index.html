@@ -51,10 +51,10 @@
     h2 { margin:0 0 16px; padding-bottom:5px; border-bottom:1px solid var(--line); color:var(--ink); font-size:20px; line-height:1.35; font-weight:600; letter-spacing:-.02em; }
     h3 { color:var(--ink); font-size:17px; line-height:1.4; font-weight:600; margin:0; }
     .section-note { margin:0 0 20px; font-size:14px; }
-    .news-list { list-style:none; padding:0; margin:0; }
-    .news-list li { display:grid; grid-template-columns:104px minmax(0,1fr); column-gap:14px; padding:5px 0; }
-    .news-date { color:#888; font-size:14px; white-space:nowrap; font-variant-numeric:tabular-nums; }
-    .news-list li span:last-child { font-size:15px; }
+    .highlights-list { list-style:none; padding:0; margin:0; }
+    .highlights-list li { display:grid; grid-template-columns:104px minmax(0,1fr); column-gap:14px; padding:5px 0; }
+    .highlight-label { color:#888; font-size:14px; }
+    .highlights-list li span:last-child { font-size:15px; }
     .entry { padding:15px 0 17px; border-bottom:1px solid #eee; }
     .entry:first-of-type { padding-top:2px; }
     .entry-meta { color:#828282; font-size:14px; margin:3px 0 7px; }
@@ -64,6 +64,7 @@
     .entry li { padding:1px 0; font-size:15px; }
     .entry li + li { margin-top:4px; }
     .project-kind { color:#888; font-size:13px; text-transform:uppercase; letter-spacing:.045em; margin-bottom:4px; }
+    .project-link { display:inline-block; font-size:14px; margin-top:2px; }
     .tags { color:#888; font-size:13px !important; }
     .simple-list { margin:0; padding-left:18px; }
     .simple-list li { padding:2px 0; font-size:15px; }
@@ -91,8 +92,8 @@
     @media (max-width:420px) {
       .brand { font-size:19px; }
       .layout { padding-left:20px; padding-right:20px; }
-      .news-list li { grid-template-columns:1fr; padding:8px 0; }
-      .news-date { margin-bottom:1px; }
+      .highlights-list li { grid-template-columns:1fr; padding:8px 0; }
+      .highlight-label { margin-bottom:1px; }
       .footer { padding-left:20px; padding-right:20px; }
     }
     @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } .social-links svg { transform:none !important; } }
@@ -107,7 +108,7 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
       </button>
       <div class="nav-links" id="nav-links">
-        <a href="#home">Home</a><a href="#highlights">News</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#contact">Contact</a>
+        <a href="#home">Home</a><a href="#highlights">Highlights</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#contact">Contact</a>
       </div>
     </div>
   </nav>
@@ -116,7 +117,7 @@
     <aside class="profile" aria-label="Profile">
       <img class="portrait" src="assets/portrait.jpg" width="800" height="800" alt="Portrait of Shreyansh Bhardwaj" fetchpriority="high">
       <p class="profile-role">Software Engineer</p>
-      <p class="profile-school">New York University</p>
+      <p class="profile-school">M.S. Computer Science · NYU</p>
       <p class="profile-details">Full-stack · Cloud · Applied AI</p>
       <div class="social-links" aria-label="Social links">
         <a href="mailto:shreyanshbhardwaj9@gmail.com" aria-label="Email Shreyansh" title="Email">
@@ -134,19 +135,17 @@
     <main id="main">
       <h1>Shreyansh Bhardwaj</h1>
       <section class="intro" aria-label="About me">
-        <p>I'm <strong>Shreyansh Bhardwaj</strong>, a software engineer and master's student in Computer Science at New York University. I build software across the full stack, from cloud infrastructure and backend services to applied AI systems that people use.</p>
-        <p>At <strong>Ozone API</strong>, I worked on cloud environments for international banks, including Visa, HSBC, and Stripe. I helped design repeatable AWS deployments that cut provisioning time by 50%. More recently, at <strong>Civie</strong>, I've developed real-time conversational AI, retrieval pipelines, and patient-facing applications.</p>
-        <p>My work spans production engineering and research. I've published a computer vision project for blind assistance, contributed to NYU's autonomous vehicle research team, and built tools that make complex systems easier to use and maintain.</p>
+        <p>I'm <strong>Shreyansh Bhardwaj</strong>, a software engineer with an M.S. in Computer Science from NYU. I build full-stack, cloud, and applied AI systems. At <strong>Ozone API</strong>, I helped automate AWS infrastructure for more than 100 banking environments, cutting provisioning time by 50%.</p>
+        <p>At <strong>Civie</strong>, I built low-latency RAG and voice AI for patient-facing applications. My work also includes autonomous vehicle research at NYU and a published computer vision project for blind assistance.</p>
         <p>I'm interested in full-stack, backend, cloud, and AI engineering roles. You can reach me by <a href="mailto:shreyanshbhardwaj9@gmail.com">email</a> or find more of my work on <a href="https://github.com/bhardwajshreyansh" target="_blank" rel="noopener noreferrer">GitHub</a>.</p>
       </section>
 
       <section id="highlights" aria-labelledby="highlights-title">
-        <h2 id="highlights-title">Recent News</h2>
-        <ul class="news-list">
-          <li><span class="news-date">[2025-12]</span><span>Completed my data science internship at Civie, building conversational AI and patient support systems.</span></li>
-          <li><span class="news-date">[2025-06]</span><span>Joined Civie to work on real-time voice AI, RAG pipelines, and healthcare software.</span></li>
-          <li><span class="news-date">[2025-01]</span><span>Joined NYU Self-Drive's autonomous vehicle research team.</span></li>
-          <li><span class="news-date">[2024-08]</span><span>Started my M.S. in Computer Science at New York University.</span></li>
+        <h2 id="highlights-title">Selected Highlights</h2>
+        <ul class="highlights-list">
+          <li><span class="highlight-label">Cloud</span><span>Automated AWS infrastructure for 100+ banking environments and reduced provisioning time by 50%.</span></li>
+          <li><span class="highlight-label">Applied AI</span><span>Built low-latency RAG and Twilio voice AI for live patient conversations at Civie.</span></li>
+          <li><span class="highlight-label">Research</span><span>Published blind-assistance computer vision work and contributed to NYU Self-Drive.</span></li>
         </ul>
       </section>
 
@@ -178,12 +177,14 @@
           <h3>Blind Assistance System</h3>
           <p>Real-time hazard detection for visually impaired users, using YOLOv3 for object recognition and text-to-speech for spoken feedback. Published as “Deep Learning Approach for Blind Assistance” in IJTE, July 2023.</p>
           <p class="tags">Python · YOLOv3 · OpenCV · pyttsx3</p>
+          <a class="project-link" href="https://github.com/bhardwajshreyansh/BE-Project" target="_blank" rel="noopener noreferrer">View repository ↗</a>
         </article>
         <article class="entry">
           <div class="project-kind">Full-stack · Platform engineering</div>
           <h3>NYU Enrolls</h3>
           <p>A course registration platform with a point-based waitlist allocation system and real-time availability tracking.</p>
           <p class="tags">Django · PostgreSQL · Docker · GitHub Actions</p>
+          <a class="project-link" href="https://github.com/JANARDHANAREDDYMS/nyuenrolls" target="_blank" rel="noopener noreferrer">View repository ↗</a>
         </article>
         <article class="entry">
           <div class="project-kind">Applied AI · Voice</div>
